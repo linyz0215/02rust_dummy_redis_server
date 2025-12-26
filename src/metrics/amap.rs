@@ -1,11 +1,11 @@
-use std::{collections::HashMap, ffi::os_str::Display, fmt, sync::{Arc, atomic::{AtomicI64, Ordering}}};
+use std::{collections::HashMap, fmt, sync::{Arc, atomic::{AtomicI64, Ordering}}};
 use anyhow::Result;
 pub struct AmapMetrics {
     data: Arc<HashMap<&'static str, AtomicI64>>,
 }
 
 impl AmapMetrics {
-    pub fn new(metric_names:  &[&'static str]) -> Self {
+    pub fn new(metric_names: &[&'static str]) -> Self {
         let map = metric_names.iter().map(|&name| (name, AtomicI64::new(0))).collect();
         AmapMetrics {
             data: Arc::new(map),

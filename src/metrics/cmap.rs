@@ -1,6 +1,5 @@
-use std::{collections::HashMap, sync::{Arc, Mutex,RwLock},fmt};
+use std::{sync::{Arc},fmt};
 use anyhow::Result;
-use anyhow::anyhow;
 use dashmap::DashMap;
 #[derive(Debug, Clone)]
 pub struct CmapMetrics {
